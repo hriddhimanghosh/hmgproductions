@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HMG // Hriddhiman Ghosh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Background: gradient + optional image overlay */
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(145deg, rgba(0, 0, 0, 0.92), rgba(3, 6, 15, 0.98)),
+        radial-gradient(circle at 10% 0%, rgba(255, 153, 51, 0.12), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(19, 136, 8, 0.12), transparent 60%);
+      /* When you have your logo/wallpaper, place it in the same folder and uncomment line below */
+       background-image: url('HMG new logo.jpg'); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.95));
+    }
+
+    .top-strip {
+      height: 4px;
+      background: linear-gradient(to right, #ff9933, #ffffff, #138808);
+    }
+
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 18px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: conic-gradient(from 260deg, #ff9933, #ffffff, #138808, #001a5a, #ff9933);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.7rem;
+      color: #020308;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.78rem;
+      color: #b0b3c1;
+    }
+
+    .nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+
+    .nav a {
+      color: #dadde7;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-main h1 {
+      font-size: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-main h1 span {
+      display: block;
+    }
+
+    .hero-main h1 span:nth-child(2) {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: #e1e4f2;
+    }
+
+    .hero-tag {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #c4c8d8;
+    }
+
+    .hero-badges {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 7, 12, 0.7);
+    }
+
+    .hero-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff9933, #138808);
+      color: #050608;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.55);
+      color: #f8f8f8;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .hero-mini {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #9fa3b1;
+    }
+
+    /* Hero side card */
+    .hero-side {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(8, 11, 20, 0.9);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -22%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255, 153, 51, 0.5), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(19, 136, 8, 0.45), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(0, 0, 128, 0.6), transparent 55%);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main {
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+
+    .hero-card-sub {
+      font-size: 0.82rem;
+      margin-top: 4px;
+      color: #e2e3ee;
+    }
+
+    .hero-card-meta {
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+
+    .hero-card-meta span {
+      display: inline-block;
+      margin-right: 6px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    /* Layout wrapper */
+    .section-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .section-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section {
+      margin-top: 14px;
+    }
+
+    h2 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fdfdfd;
+    }
+
+    h2::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, #ff9933, #ffffff, #138808, #ff9933);
+      border: 1px solid rgba(0, 0, 0, 0.7);
+    }
+
+    .card {
+      background: rgba(10, 12, 18, 0.72);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.85);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    ul li {
+      margin-bottom: 4px;
+      color: #e3e6f0;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(19, 136, 8, 0.08);
+      border: 1px solid rgba(19, 136, 8, 0.6);
+      color: #d5fbd7;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    /* Channel cards */
+    .channel-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(5, 8, 14, 0.88);
+      border: 1px solid rgba(19, 136, 8, 0.45);
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .channel-box::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, rgba(255, 153, 51, 0.32), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(19, 136, 8, 0.32), transparent 55%);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .channel-badge {
+      z-index: 1;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: conic-gradient(from 270deg, #ff9933, #ffffff, #138808, #ff9933);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.65rem;
+      color: #00113a;
+      text-align: center;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .channel-content {
+      z-index: 1;
+      flex: 1;
+    }
+
+    .channel-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .channel-link a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #5da9ff;
+      text-decoration: none;
+    }
+
+    .channel-link a:hover {
+      text-decoration: underline;
+    }
+
+    .channel-desc {
+      font-size: 0.82rem;
+      margin-top: 2px;
+      color: #e2e4ee;
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .project-card {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(9, 11, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.83rem;
+      color: #ededed;
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.86rem;
+    }
+
+    .project-link {
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .project-link a {
+      color: #54a8ff;
+      text-decoration: none;
+    }
+
+    .project-link a:hover {
+      text-decoration: underline;
+    }
+
+    .now-list {
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    .now-list li {
+      margin-bottom: 4px;
+    }
+
+    .timeline-item {
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-label {
+      font-weight: 600;
+      color: #fefefe;
+    }
+
+    /* Contact strip */
+    .contact-strip {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px 22px;
+    }
+
+    .contact-inner {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .contact-item a {
+      color: #5da9ff;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 6px 12px 16px;
+      font-size: 0.78rem;
+      color: #b4b4b4;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="top-strip"></div>
+
+    <!-- Top bar -->
+    <header>
+      <div class="brand">
+        <div class="brand-mark">HMG</div>
+        <div class="brand-text">
+          <span>HRIDDHIMAN GHOSH</span>
+          <span>Student • Creator • HMG TV & HMG PRODUCTIONS</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#channels">Channels</a>
+        <a href="#projects">Projects</a>
+        <a href="#now">Now</a>
+        <a href="#contact">Connect</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-main">
+        <h1>
+          <span>Building HMG</span>
+          <span>one video, one idea at a time.</span>
+        </h1>
+        <p class="hero-tag">
+          A student from India turning thoughts, experiments, and culture into videos under the HMG banner.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Made in India 🇮🇳</div>
+          <div class="badge">Independent Voice</div>
+          <div class="badge">Student & Creator</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.youtube.com/@hmgproductions" target="_blank" rel="noopener">
+            Watch HMG PRODUCTIONS
+          </a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/@hmgtvofficial" target="_blank" rel="noopener">
+            Open HMG TV
+          </a>
+        </div>
+
+        <p class="hero-mini">
+          This page is a living card for the HMG universe — not a CV, not a portfolio, just a clear signal of what is being built.
+        </p>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-orbit"></div>
+        <div class="hero-card">
+          <div class="hero-card-title">Current focus</div>
+          <div class="hero-card-main">Study hard. Ship videos. Stay honest.</div>
+          <div class="hero-card-sub">
+            Currently working on: CA/CS studies, new music for HMG PRODUCTIONS, and a mini documentary/series idea.
+          </div>
+          <div class="hero-card-meta">
+            <span>Student life</span>
+            <span>Production mindset</span>
+            <span>Indian perspective</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main content -->
+    <div class="section-wrap">
+      <div id="about">
+        <section>
+          <h2>Who is behind HMG?</h2>
+          <div class="card">
+            <p>
+              Hriddhiman Ghosh is a student who treats creativity like serious work: consistent uploads,
+              thoughtful topics, and a clear sense of identity as an Indian creator.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Core Details</h2>
+          <div class="card">
+            <ul>
+              <li><strong>Name:</strong> Hriddhiman Ghosh</li>
+              <li><strong>Based in:</strong> India</li>
+              <li><strong>Roles:</strong> Student, content creator, HMG founder</li>
+              <li><strong>Interests:</strong> Tech, finance, music, culture, web & media</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="channels">
+          <h2>The HMG Channels</h2>
+          <div class="card">
+            <p>Two main routes for ideas to travel from mind to screen:</p>
+
+            <div class="channel-box">
+              <div class="channel-badge">HMG<br>TV</div>
+              <div class="channel-content">
+                <div class="channel-title">HMG TV</div>
+                <div class="channel-link">
+                  <a href="https://www.youtube.com/@hmgtvofficial" target="_blank" rel="noopener">
+                    youtube.com/@hmgtvofficial
+                  </a>
+                </div>
+                <p class="channel-desc">
+                  Opinion, commentary, and creative pieces that speak in a direct, human way.
+                </p>
+              </div>
+            </div>
+
+            <div class="channel-box">
+              <div class="channel-badge">HMG<br>PROD</div>
+              <div class="channel-content">
+                <div class="channel-title">HMG PRODUCTIONS</div>
+                <div class="channel-link">
+                  <a href="https://www.youtube.com/@hmgproductions" target="_blank" rel="noopener">
+                    youtube.com/@hmgproductions
+                  </a>
+                </div>
+                <p class="channel-desc">
+                  Music, experiments, and longer projects where ideas get more time and more layers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Featured Areas & Playlists</h2>
+          <div class="card">
+            <p>Not every idea becomes a series, but some themes keep coming back:</p>
+            <div class="projects-grid">
+              <div class="project-card">
+                <div class="project-title">Tech & Opinion</div>
+                <p>Gadgets, digital life, and how technology actually feels in a student's hands.</p>
+                <div class="project-link">
+                  <a href="https://www.youtube.com/playlist?list=PL-BbyeAS9vAREVkBwrAa1v43LSNTiAcQt" target="_blank" rel="noopener">
+                    Open the opinion playlist
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="project-title">Music & Sound</div>
+                <p>Independent tracks and audio experiments under the HMG PRODUCTIONS label.</p>
+                <div class="project-link">
+                  <a href="https://www.youtube.com/playlist?list=PL-BbyeAS9vARwL2HQPpNvN337KSUUPEex" target="_blank" rel="noopener">
+                    Listen to the music playlist
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="project-title">Student & Finance Life</div>
+                <p>Discipline, study routines, and how money, exams, and content all intersect.</p>
+                <div class="project-link">
+                  <a href="https://www.youtube.com/playlist?list=PL-BbyeAS9vARwL2HQPpNvN337KSUUPEex" target="_blank" rel="noopener">
+                    Watch related videos
+                  </a>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="project-title">Culture & Perspective</div>
+                <p>Looking at India, society, and change through a youth lens—sometimes serious, sometimes playful.</p>
+                <div class="project-link">
+                  <a href="https://www.youtube.com/playlist?list=PL-BbyeAS9vAREVkBwrAa1v43LSNTiAcQt" target="_blank" rel="noopener">
+                    Explore the perspective playlist
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column: Now + Timeline + Contact summary -->
+      <div id="now">
+        <section>
+          <h2>Now</h2>
+          <div class="card">
+            <p>
+              Currently working on: CA/CS studies, new music for HMG PRODUCTIONS, and a mini documentary/series idea.
+            </p>
+            <ul class="now-list">
+              <li>Keeping a realistic balance between exams and uploads.</li>
+              <li>Shaping a sound and visual style that feels clearly “HMG”.</li>
+              <li>Collecting notes and footage for a future series idea.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Small timeline</h2>
+          <div class="card">
+            <div class="timeline-item">
+              <span class="timeline-label">2023</span> — Started HMG TV and early experiments in voice and format.
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-label">2024</span> — Launched HMG PRODUCTIONS and leaned into music and longer projects.
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-label">2025</span> — Built this webpage & playlists to bring everything under one clear identity.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Connect quickly</h2>
+          <div class="card">
+            <p style="font-size:0.86rem;">
+              For collaboration or feedback:
+            </p>
+            <ul class="now-list">
+              <li>DM on Instagram for quick ideas or collab talk.</li>
+              <li>Comment directly under HMG videos to keep the conversation public and open.</li>
+              <li>Use email when you need something more detailed or serious.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Contact strip with direct links -->
+    <div class="contact-strip" id="contact">
+      <h2>Contact & links</h2>
+      <div class="card">
+        <p style="font-size:0.86rem;">
+          Choose whatever feels natural — a quick DM, a detailed email, or a simple follow:
+        </p>
+        <div class="contact-inner">
+          <div class="contact-item">
+            <strong>Instagram:</strong>
+            <a href="https://www.instagram.com/hriddhimanghosh/" target="_blank" rel="noopener">
+              @hriddhimanghosh
+            </a>
+          </div>
+          <div class="contact-item">
+            <strong>Email:</strong>
+            <a href="mailto:ghoshhriddhiman@gmail.com">
+              ghoshhriddhiman@gmail.com
+            </a>
+          </div>
+          <div class="contact-item">
+            <strong>Facebook:</strong>
+            <a href="https://www.facebook.com/hriddhiman.ghosh.3" target="_blank" rel="noopener">
+              facebook.com/hriddhiman.ghosh.3
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      HMG • Hriddhiman Ghosh • © 2025
+    </footer>
+  </div>
+</body>
+</html>
